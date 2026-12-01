@@ -19,7 +19,7 @@ RUN pnpm --filter @slotwise/web build
 
 # nginx's stable branch (1.27 no longer receives fixes). apk upgrade picks up Alpine
 # security fixes published since the base image was built.
-FROM nginx:1.30-alpine
+FROM nginx:1.31-alpine
 RUN apk upgrade --no-cache
 ENV API_URL=http://api:3000
 COPY apps/web/nginx/default.conf.template /etc/nginx/templates/default.conf.template
